@@ -4,7 +4,7 @@ import bgImage from '../assets/bg.png';
 
 export default function Hero() {
   return (
-    <div className="bg-gray-100 h-auto lg:h-[90vh] lg:flex lg:flex-col items-center justify-center space-x-0 lg:space-x-50">
+    <div className="bg-gray-100 h-auto lg:h-[90vh] flex flex-col lg:flex-row items-center justify-center space-x-0 lg:space-x-50">
     <div className="text-black p-8 text-left h-[90vh] flex flex-col justify-center items-left">
       <h1 className="text-4xl lg:text-8xl font-bold text-black">Welcome to <span className="text-red-500">Movies<br /> Explorer</span></h1>
       <p className="text-lg text-gray-600 mt-4">Discover the latest and greatest movies, explore upcoming releases,<br/> and find your next favorite film. </p>

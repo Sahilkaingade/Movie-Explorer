@@ -7,16 +7,12 @@ import React, { useState } from 'react';
 
 export default function Popular() {
   const [genre, setGenre] = useState('');
-
-  // Step 1: Declare movies
   const movies = [
     { title: 'Ramayana', imageUrl: Card, id: 'Drama' },
     { title: 'Doomsday', imageUrl: Card2, id: 'Action' },
     { title: 'Jailer2', imageUrl: Card3, id: 'Comedy' },
     { title: 'Endgame', imageUrl: Card4, id: 'Horror' }
   ];
-
-  // Step 2: Filter movies
   const filteredMovies = movies.filter((movie) => {
     return genre === '' || movie.id.toLowerCase() === genre;
   });
