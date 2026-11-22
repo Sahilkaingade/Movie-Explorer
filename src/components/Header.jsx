@@ -37,7 +37,7 @@ export default function Header() {
           <div className="hidden sm:block">
             <Button
               value="Sign In"
-              onClick={() => alert('Button Clicked!')}
+              linkTo="/login"
             />
           </div>
 

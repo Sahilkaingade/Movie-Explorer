@@ -1,9 +1,15 @@
-import React from 'react'
 
-export default function Button({value, onClick}) {
+import React from 'react';
+import { Link } from 'react-router';
+
+export default function Button({ value, onClick, linkTo }) {
   return (
-      <button onClick={onClick} className="bg-red-500 text-white font-bold px-4 py-2 rounded">
-        {value}
-      </button>
-  )
+    <Link
+      to={linkTo}
+      onClick={onClick}
+      className="bg-red-500 text-white font-bold px-4 py-2 rounded inline-block"
+    >
+      {value}
+    </Link>
+  );
 }
