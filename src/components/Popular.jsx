@@ -8,10 +8,10 @@ import Card4 from '../assets/card4.jpg';
 export default function Popular() {
   return (
     <div className="bg-black p-8">
-        <div className="flex text-white text-left">
+        <div className="lg:flex text-white text-left">
             <div>
                 <p className="text-lg text-red-500 font-bold">Curated for you</p>
-                <h1 className="text-6xl font-bold mb-4">Popular Movies</h1>
+                <h1 className="text-4xl lg:text-6xl font-bold mb-4">Popular Movies</h1>
             </div>
             <div className="ml-auto flex flex-row space-x-2 mt-10">
                 <input type="search" placeholder="Search for movies..." className="w-full h-fit p-2 rounded bg-gray-800 text-white" />

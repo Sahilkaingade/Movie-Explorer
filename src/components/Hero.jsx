@@ -4,16 +4,16 @@ import bgImage from '../assets/bg.png';
 
 export default function Hero() {
   return (
-    <div className="bg-gray-100 h-[90vh] flex items-center justify-center space-x-0 lg:space-x-50">
+    <div className="bg-gray-100 h-auto lg:h-[90vh] lg:flex lg:flex-col items-center justify-center space-x-0 lg:space-x-50">
     <div className="text-black p-8 text-left h-[90vh] flex flex-col justify-center items-left">
-      <h1 className="text-8xl font-bold text-black">Welcome to <span className="text-red-500">Movies<br /> Explorer</span></h1>
+      <h1 className="text-4xl lg:text-8xl font-bold text-black">Welcome to <span className="text-red-500">Movies<br /> Explorer</span></h1>
       <p className="text-lg text-gray-600 mt-4">Discover the latest and greatest movies, explore upcoming releases,<br/> and find your next favorite film. </p>
       <div className="mt-8">
         <Button value="Explore Popular Movies" onClick={() => alert("Button clicked!")} />
       </div>
     </div>
     <div>
-      <img src={bgImage} alt="Background" className="w-112.5 h-full object-cover" />
+      <img src={bgImage} alt="Background" className="w-112.5 h-full object-cover p-10" />
     </div>
     </div>
   )
