@@ -17,8 +17,8 @@ export default function Popular() {
     return genre === '' || movie.id.toLowerCase() === genre;
   });
   return (
-    <div className="bg-black p-8">
-        <div className="lg:flex text-white text-left">
+    <div className="bg-white p-8">
+        <div className="lg:flex text-black text-left">
             <div>
                 <p className="text-lg text-red-500 font-bold">Curated for you</p>
                 <h1 className="text-4xl lg:text-6xl font-bold mb-4">Popular Movies</h1>
