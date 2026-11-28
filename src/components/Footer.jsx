@@ -1,4 +1,6 @@
-import React from 'react'
+import React from 'react';
+import { Link } from 'react-router';
+
 
 export default function Footer() {
   return (
@@ -8,12 +10,12 @@ export default function Footer() {
         &copy; {new Date().getFullYear()} Movies Explorer. All rights reserved.
       </div>
       <div className="mb-2 mt-4 lg:mt-0">
-        <a href="/about" className="text-white hover:text-gray-300 mx-2">
+        <Link to="/discover" className="text-white hover:text-gray-300 mx-2">
           Discover
-        </a>
-        <a href="/privacy" className="text-white hover:text-gray-300 mx-2">
+        </Link>
+        <Link to="/privacy" className="text-white hover:text-gray-300 mx-2">
           Privacy Policy
-        </a>
+        </Link>
       </div>
     </div>
   )

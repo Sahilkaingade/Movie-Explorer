@@ -12,6 +12,8 @@ import Latest from './pages/Latest';
 import Popular from './pages/Popular';
 import Top from './pages/Top';
 import Contact from './pages/Contact';
+import Discover from './pages/Discover';
+import Privacy from './pages/Privacy';
 
 export default function App() {
   const location = useLocation();
@@ -31,6 +33,8 @@ export default function App() {
         <Route path="/popular" element={<Popular />} />
         <Route path="/toprated" element={<Top />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/discover" element={<Discover />} />
+        <Route path="/privacy" element={<Privacy />} />
       </Routes>
 
       {!hideLayout && <Footer />}
