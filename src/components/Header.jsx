@@ -28,8 +28,8 @@ export default function Header() {
           <Link to="/upcoming" className="text-white hover:text-red-500 transition">Upcoming</Link>
           <Link to="/latest" className="text-white hover:text-red-500 transition">Latest</Link>
           <Link to="/popular" className="text-white hover:text-red-500 transition">Popular</Link>
-          <Link to="/top-rated" className="text-white hover:text-red-500 transition">Top Rated</Link>
-          <Link to="/Contact" className="text-white hover:text-red-500 transition">Contact</Link>
+          <Link to="/toprated" className="text-white hover:text-red-500 transition">Top Rated</Link>
+          <Link to="/contact" className="text-white hover:text-red-500 transition">Contact</Link>
         </nav>
 
         {/* Sign In + Mobile Menu Button */}
@@ -67,7 +67,7 @@ export default function Header() {
           <div className="sm:hidden pt-2">
             <Button
               value="Sign In"
-              onClick={() => alert('Button Clicked!')}
+              linkTo="/login"
             />
           </div>
         </nav>

@@ -7,6 +7,11 @@ import { Routes, Route, useLocation } from 'react-router';
 import About from './pages/About';
 import Home from './pages/Home';
 import Login from './pages/Login';
+import Upcoming from './pages/Upcoming';
+import Latest from './pages/Latest';
+import Popular from './pages/Popular';
+import Top from './pages/Top';
+import Contact from './pages/Contact';
 
 export default function App() {
   const location = useLocation();
@@ -21,6 +26,11 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/upcoming" element={<Upcoming />} />
+        <Route path="/latest" element={<Latest />} />
+        <Route path="/popular" element={<Popular />} />
+        <Route path="/toprated" element={<Top />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
 
       {!hideLayout && <Footer />}
