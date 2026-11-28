@@ -61,7 +61,7 @@ export default function Header() {
           <Link to="/upcoming" onClick={closeMenu} className="text-white hover:text-red-500">Upcoming</Link>
           <Link to="/latest" onClick={closeMenu} className="text-white hover:text-red-500">Latest</Link>
           <Link to="/popular" onClick={closeMenu} className="text-white hover:text-red-500">Popular</Link>
-          <Link to="/top-rated" onClick={closeMenu} className="text-white hover:text-red-500">Top Rated</Link>
+          <Link to="/toprated" onClick={closeMenu} className="text-white hover:text-red-500">Top Rated</Link>
           <Link to="/Contact" onClick={closeMenu} className="text-white hover:text-red-500">Contact</Link>
 
           <div className="sm:hidden pt-2">
