@@ -1,19 +1,90 @@
-# React + Vite
+# 🎬 Movie Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive movie discovery web app built with **React**, **Tailwind CSS** and the **TMDB API**. Browse trending and popular movies, search by title, view details, and save favourites to a personal watchlist.
 
-Currently, two official plugins are available:
+**Live Demo:** [https://explorer-movie.vercel.app/](https://explorer-movie.vercel.app/)
+**GitHub:** [https://github.com/sahilkaingade/movie-explorer](https://github.com/sahilkaingade/movie-explorer)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Browse trending, popular and top-rated movies
+- Search movies by title
+- Movie details page with poster, rating, genres, runtime, overview and cast
+- Add or remove movies from your **watchlist** (saved in `localStorage`)
+- Fully responsive layout (mobile, tablet, desktop)
+- Loading states and error handling for API requests
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+| Area | Tools |
+|---|---|
+| Frontend | React.js, React Router |
+| Styling | Tailwind CSS, DM Sans font |
+| Build tool | Vite |
+| Data |
+| Deployment | Vercel |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📁 Project Structure
+
+```
+movie-explorer/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/     
+│   ├── pages/          
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── .env
+├── index.html
+├── package.json
+└── tailwind.config.js
+```
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/sahilkaingade/movie-explorer.git
+
+# 2. Go into the project folder
+cd movie-explorer
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the dev server
+npm run dev
+```
+
+The app will run at `http://localhost:5173`.
+
+> Never commit your `.env` file. Make sure it is listed in `.gitignore`.
+
+## 📜 Available Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build |
+| `npm run preview` | Previews the production build locally |
+
+## 🔮 Future Improvements
+
+- User login and a watchlist synced across devices (MongoDB)
+- Filter by genre, year and rating
+- Infinite scroll or pagination
+- Trailer playback
+- Dark / light theme toggle
+
+## 🙏 Acknowledgements
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## 👤 Author
+
+**Sahil**
+GitHub: [@sahilkaingade](https://github.com/sahilkaingade)
