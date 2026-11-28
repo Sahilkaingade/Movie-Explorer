@@ -15,7 +15,7 @@ export default function Uhero({ des, title, text }) {
         {text}
       </p>
 
-      <b aria-hidden="true" className="absolute flex right-2.5 text-red-600 opacity-[0.055] font-bold select-none pointer-events-none leading-none text-[64px] sm:text-[120px] md:text-[170px] lg:text-[210px] xl:text-[280px]">
+      <b aria-hidden="true" className="absolute flex right-2.5 text-red-600 opacity-[0.055] font-bold select-none pointer-events-none leading-none text-[80px] sm:text-[120px] md:text-[170px] lg:text-[210px] xl:text-[280px]">
         EXPLORE
       </b>
     </div>
