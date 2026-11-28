@@ -8,10 +8,10 @@ import React, { useState } from 'react';
 export default function Popular() {
   const [genre, setGenre] = useState('');
   const movies = [
-    { title: 'Ramayana', imageUrl: Card, id: 'Drama' },
-    { title: 'Doomsday', imageUrl: Card2, id: 'Action' },
-    { title: 'Jailer2', imageUrl: Card3, id: 'Comedy' },
-    { title: 'Endgame', imageUrl: Card4, id: 'Horror' }
+    { title: 'Ramayana', imageUrl: Card, id: 'Drama', year: 2021 },
+    { title: 'Doomsday', imageUrl: Card2, id: 'Action', year: 2020 },
+    { title: 'Jailer2', imageUrl: Card3, id: 'Comedy', year: 2019 },
+    { title: 'Endgame', imageUrl: Card4, id: 'Horror', year: 2022 }
   ];
   const filteredMovies = movies.filter((movie) => {
     return genre === '' || movie.id.toLowerCase() === genre;
@@ -37,7 +37,7 @@ export default function Popular() {
         </div>
          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-8">
                 {filteredMovies.map((movie) => (
-                    <MovieCard key={movie.id} title={movie.title} imageUrl={movie.imageUrl} id={movie.id} />
+                    <MovieCard key={movie.id} title={movie.title} imageUrl={movie.imageUrl} id={movie.id} year={movie.year} />
                 ))}
         </div>
     </div>
