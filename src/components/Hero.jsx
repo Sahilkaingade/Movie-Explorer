@@ -14,7 +14,7 @@ export default function Hero() {
           </p>
 
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-black sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl">
-            Welcome to
+            Welcome to&nbsp;
             <br className="hidden sm:block" />
             <span className="text-red-500">Movies Explorer</span>
           </h1>
@@ -37,7 +37,7 @@ export default function Hero() {
           <img
             src={bgImage}
             alt="Movies illustration"
-            className="h-auto w-full max-w-sm object-contain sm:max-w-md lg:max-w-lg xl:max-w-xl"
+            className="h-auto w-full max-w-sm rounded-2xl object-contain sm:max-w-md lg:max-w-lg xl:max-w-xl"
           />
         </div>
 

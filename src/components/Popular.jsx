@@ -24,8 +24,8 @@ export default function Popular() {
                 <h1 className="text-4xl lg:text-6xl font-bold mb-4">Popular Movies</h1>
             </div>
             <div className="ml-auto flex flex-row space-x-2 mt-10">
-                <input type="search" placeholder="Search for movies..." className="w-full h-fit p-2 rounded bg-gray-800 text-white" />
-                <select value={genre} onChange={(e) => setGenre(e.target.value)} className="w-full h-fit p-2 rounded bg-gray-800 text-white">
+                <input type="search" placeholder="Search for movies..." className="w-fit h-fit p-2 rounded-3xl bg-white border-2 text-black border-red-500" />
+                <select value={genre} onChange={(e) => setGenre(e.target.value)} className="w-full h-fit p-2 rounded-3xl bg-red-500 border-2 text-white border-red-500">
                     <option value="">All Genres</option>
                     <option value="action">Action</option>
                     <option value="comedy">Comedy</option>
@@ -33,7 +33,6 @@ export default function Popular() {
                     <option value="horror">Horror</option>
                 </select>
             </div>
-           
         </div>
          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-8">
                 {filteredMovies.map((movie) => (
