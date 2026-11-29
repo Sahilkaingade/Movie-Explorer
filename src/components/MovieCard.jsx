@@ -1,10 +1,10 @@
 import React from 'react';
 
-export default function MovieCard({ title, imageUrl, year, id }) {
+export default function MovieCard({ title, imageUrl, year }) {
   return (
     <div className="group w-full min-w-0">
       {/* Movie Poster */}
-      <div className="relative aspect-2/3 w-full overflow-hidden rounded-xl bg-gray-200 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+      <div className="relative w-full h-87.5 overflow-hidden rounded-xl bg-gray-200 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
         <img
           src={imageUrl}
           alt={`${title} poster`}
@@ -19,7 +19,7 @@ export default function MovieCard({ title, imageUrl, year, id }) {
         </h2>
 
         <p className="mt-1 text-sm text-gray-500">
-          {year} <span className="mx-1">•</span> {id}
+          {year}
         </p>
       </div>
     </div>

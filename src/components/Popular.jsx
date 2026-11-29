@@ -3,21 +3,25 @@ import Card from '../assets/card1.jpg';
 import Card2 from '../assets/card2.jpg';
 import Card3 from '../assets/card3.jpg';
 import Card4 from '../assets/card4.jpg';
+import Card5 from '../assets/card5.jpg';
+import Card6 from '../assets/card6.jpg';
 import React, { useState } from 'react';
 
 export default function Popular() {
   const [genre, setGenre] = useState('');
   const movies = [
-    { title: 'Ramayana', imageUrl: Card, id: 'Drama', year: 2021 },
-    { title: 'Doomsday', imageUrl: Card2, id: 'Action', year: 2020 },
-    { title: 'Jailer2', imageUrl: Card3, id: 'Comedy', year: 2019 },
-    { title: 'Endgame', imageUrl: Card4, id: 'Horror', year: 2022 }
-  ];
+  { title: 'Ramayana', imageUrl: Card, id: 1, genre: 'Drama', year: 2021 },
+  { title: 'Doomsday', imageUrl: Card2, id: 2, genre: 'Action', year: 2020 },
+  { title: 'Jailer2', imageUrl: Card3, id: 3, genre: 'Comedy', year: 2019 },
+  { title: 'Endgame', imageUrl: Card4, id: 4, genre: 'Horror', year: 2022 },
+  { title: 'Deadpool & Wolverine', imageUrl: Card5, id: 5, genre: 'Comedy', year: 2010 },
+  { title: 'Oppenheimer', imageUrl: Card6, id: 6, genre: 'Drama', year: 2018 }
+];
   const filteredMovies = movies.filter((movie) => {
-    return genre === '' || movie.id.toLowerCase() === genre;
-  });
+  return genre === '' || movie.genre.toLowerCase() === genre;
+});
   return (
-    <div className="bg-white p-8 mx-auto max-w-7xl">
+    <div className="bg-white p-8 mx-auto max-w-7xl h-fit flex flex-col justify-center">
         <div className="lg:flex text-black text-left">
             <div>
                 <p className="text-lg text-red-500 font-bold">Curated for you</p>
