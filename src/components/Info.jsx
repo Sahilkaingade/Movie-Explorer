@@ -2,15 +2,32 @@ import React from 'react';
 
 export default function Info({ des, title, text, text2 }) {
   return (
-    <div className="mx-auto max-w-7xl flex flex-col md:flex-row h-125 justify-between items-start gap-0">
-        <div className="flex flex-col gap-4 w-full md:w-[50%] h-full justify-center">
-            <p className="text-base sm:text-lg lg:text-xl text-red-700">{des}</p>
-            <h1 className="text-2xl sm:text-3xl lg:text-6xl font-bold text-black">{title}</h1>
+    <section className="w-full bg-white">
+      <div className="mx-auto flex w-full max-w-7xl flex-col justify-center gap-8 px-5 py-14 sm:px-8 sm:py-16 md:flex-row md:items-center md:gap-12 lg:px-12 lg:py-20">
+
+        {/* Left Content */}
+        <div className="flex w-full flex-col gap-4 md:w-1/2">
+          <p className="text-base text-red-700 sm:text-lg lg:text-xl">
+            {des}
+          </p>
+
+          <h1 className="text-3xl font-bold leading-tight tracking-tight text-black sm:text-4xl lg:text-5xl xl:text-6xl">
+            {title}
+          </h1>
         </div>
-        <div className="flex flex-col gap-4 w-full md:w-[50%] align-middle h-full justify-center">
-            <p className="text-base sm:text-md lg:text-lg text-gray-600">{text}</p>
-            <p className="text-base sm:text-md lg:text-lg text-gray-600">{text2}</p>
+
+        {/* Right Content */}
+        <div className="flex w-full flex-col gap-4 md:w-1/2">
+          <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
+            {text}
+          </p>
+
+          <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
+            {text2}
+          </p>
         </div>
-    </div>
-  )
+
+      </div>
+    </section>
+  );
 }
