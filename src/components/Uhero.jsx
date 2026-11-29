@@ -1,23 +1,34 @@
 import React from 'react';
-import Button from './Button';
-import bgImage from '../assets/bg.png';
 
 export default function Uhero({ des, title, text }) {
   return (
-    <div className="relative overflow-hidden bg-[#f1f2f4] min-h-[60vh] md:min-h-[45vh] lg:min-h-[50vh] flex flex-col justify-center px-5 sm:px-10 lg:px-20 xl:pl-40 py-12">
-      <p className="text-base sm:text-lg lg:text-xl text-red-700">{des}</p>
+    <section className="relative overflow-hidden bg-[#f1f2f4]">
 
-      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black leading-tight">
-        {title}
-      </h1>
+      {/* Fixed alignment container */}
+      <div className="mx-auto flex min-h-[45vh] max-w-7xl flex-col justify-center px-5 py-12 sm:px-8 lg:min-h-[50vh] lg:px-12">
 
-      <p className="text-sm sm:text-base lg:text-xl text-gray-700 pt-4 max-w-xl lg:max-w-2xl">
-        {text}
-      </p>
+        <p className="mb-3 text-base text-red-700 sm:text-lg lg:text-xl">
+          {des}
+        </p>
 
-      <b aria-hidden="true" className="absolute flex right-2.5 text-red-600 opacity-[0.055] font-bold select-none pointer-events-none leading-none text-[80px] sm:text-[120px] md:text-[170px] lg:text-[210px] xl:text-[280px]">
+        <h1 className="text-4xl font-bold leading-tight tracking-tight text-black sm:text-5xl md:text-6xl lg:text-7xl">
+          {title}
+        </h1>
+
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-700 sm:text-base lg:text-xl">
+          {text}
+        </p>
+
+      </div>
+
+      {/* Background decoration */}
+      <b
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 select-none translate-x-4 translate-y-2 text-[70px] font-bold leading-none text-red-600 opacity-[0.055] sm:text-[120px] md:text-[170px] lg:text-[210px] xl:text-[280px]"
+      >
         EXPLORE
       </b>
-    </div>
+
+    </section>
   );
 }
