@@ -18,17 +18,11 @@ export default function Uhero({ des, title, text }) {
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-700 sm:text-base lg:text-xl">
           {text}
         </p>
-
+<b aria-hidden="true"     className="pointer-events-none absolute bottom-15 lg:bottom-10 2xl:bottom-8 right-0 select-none translate-x-4 translate-y-2 text-[70px] font-bold leading-none text-red-600 opacity-[0.055] sm:text-[120px] md:text-[170px] lg:text-[210px] xl:text-[280px]"   >      EXPLORE</b>
       </div>
 
       {/* Background decoration */}
-      <b
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 select-none translate-x-4 translate-y-2 text-[70px] font-bold leading-none text-red-600 opacity-[0.055] sm:text-[120px] md:text-[170px] lg:text-[210px] xl:text-[280px]"
-      >
-        EXPLORE
-      </b>
-
+     
     </section>
   );
 }
