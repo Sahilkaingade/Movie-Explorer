@@ -1,5 +1,5 @@
 import React from 'react'
-import Uhero from '../components/Uhero'
+import Uhero from '../components/Uhero';
 
 export default function Discover() {
   return (

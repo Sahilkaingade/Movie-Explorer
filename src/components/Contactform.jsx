@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Button from './Button';
 
 const initialForm = { name: '', email: '', message: '' };
 
@@ -88,13 +89,14 @@ export default function Contactform() {
           />
         </div>
 
-        <button
+        <Button
           type="submit"
+          className="w-full rounded-md bg-red-500 px-4 py-2.5 text-base font-medium text-white transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/30 sm:w-auto"
           disabled={status === 'sending'}
-          className="w-full rounded-md bg-red-500 px-6 py-2.5 font-semibold text-white transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/50 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          value={status === 'sending' ? 'Sending...' : 'Send message'}
         >
           {status === 'sending' ? 'Sending...' : 'Send message'}
-        </button>
+        </Button>
 
         {status === 'success' && (
           <p role="status" className="text-sm text-green-600">
