@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '../components/Button';
+import { Link } from 'react-router';
 
 export default function Login() {
   return (
@@ -37,7 +38,7 @@ export default function Login() {
                 </div>
                 <div className="mt-4 text-center">
                     <p className="text-gray-600 text-sm">
-                        Don't have an account? <a href="/signup" className="text-red-500 hover:text-red-700"> Sign up</a>
+                        Don't have an account? <Link to="/register" className="text-red-500 hover:text-red-700"> Sign up</Link>
                     </p>
                 </div>
             </form>

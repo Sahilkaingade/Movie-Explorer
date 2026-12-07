@@ -14,11 +14,12 @@ import Top from './pages/Top';
 import Contact from './pages/Contact';
 import Discover from './pages/Discover';
 import Privacy from './pages/Privacy';
+import Register from './pages/Register';
 
 export default function App() {
   const location = useLocation();
 
-  const hideLayout = ['/login'].includes(location.pathname);
+  const hideLayout = ['/login', '/register'].includes(location.pathname);
 
   return (
     <>
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/upcoming" element={<Upcoming />} />
         <Route path="/latest" element={<Latest />} />
         <Route path="/popular" element={<Popular />} />
