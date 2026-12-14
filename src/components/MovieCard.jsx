@@ -1,28 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router';
 
-export default function MovieCard({ title, imageUrl, year }) {
+export default function MovieCard({ title, imageUrl, id, year }) {
   return (
-    <div className="group w-full min-w-0">
-      {/* Movie Poster */}
-      <div className="relative w-full h-87.5 overflow-hidden rounded-xl bg-gray-200 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
+    <Link to={`/movie/${id}`} className="block">
+      <div className="group overflow-hidden rounded-xl cursor-pointer">
         <img
           src={imageUrl}
-          alt={`${title} poster`}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          alt={title}
+          className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
         />
-      </div>
 
-      {/* Movie Details */}
-      <div className="mt-3 px-1">
-        <h2 className="truncate text-lg font-medium text-gray-800">
-          {title}
-        </h2>
-
-        <p className="mt-1 text-sm text-gray-500">
-          {year}
-        </p>
+        <div className="p-3">
+          <h2 className="text-lg font-bold text-black">
+            {title}
+          </h2>
+          <p className="text-gray-500">{year}</p>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 }

@@ -27,7 +27,7 @@ export default function Hero() {
           <div className="mt-8">
             <Button
               value="Explore Popular Movies"
-              onClick={() => alert('Button clicked!')}
+              linkTo="/discover"
             />
           </div>
         </div>

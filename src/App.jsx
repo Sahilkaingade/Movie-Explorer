@@ -15,6 +15,7 @@ import Contact from './pages/Contact';
 import Discover from './pages/Discover';
 import Privacy from './pages/Privacy';
 import Register from './pages/Register';
+import MovieDetails from './pages/MovieDetails';
 
 export default function App() {
   const location = useLocation();
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/discover" element={<Discover />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/movie/:id" element={<MovieDetails />} />
       </Routes>
 
       {!hideLayout && <Footer />}

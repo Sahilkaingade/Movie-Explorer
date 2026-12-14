@@ -1,0 +1,118 @@
+
+import Card from '../assets/card1.jpg';
+import Card2 from '../assets/card2.jpg';
+import Card3 from '../assets/card3.jpg';
+import Card4 from '../assets/card4.jpg';
+import Card5 from '../assets/card5.jpg';
+import Card6 from '../assets/card6.jpg';
+import Card7 from '../assets/card7.jpg';
+import Card8 from '../assets/card8.jpg';
+
+const movies = [
+  {
+    id: 1,
+    title: 'Ramayana',
+    imageUrl: Card,
+    genre: 'Drama',
+    year: 2021,
+    description: 'Add your movie description here.',
+    duration: '2h 30m',
+    rating: '8.5',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2', 'Actor 3'],
+    about: 'Add detailed information about Ramayana here.',
+  },
+  {
+    id: 2,
+    title: 'Doomsday',
+    imageUrl: Card2,
+    genre: 'Action',
+    year: 2020,
+    description: 'Add your movie description here.',
+    duration: '2h 15m',
+    rating: '8.2',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information about Doomsday here.',
+  },
+  {
+    id: 3,
+    title: 'Jailer 2',
+    imageUrl: Card3,
+    genre: 'Comedy',
+    year: 2019,
+    description: 'Add your movie description here.',
+    duration: '2h 20m',
+    rating: '8.0',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information about Jailer 2 here.',
+  },
+  {
+    id: 4,
+    title: 'Endgame',
+    imageUrl: Card4,
+    genre: 'Horror',
+    year: 2022,
+    description: 'Add your movie description here.',
+    duration: '2h 10m',
+    rating: '8.4',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information about Endgame here.',
+  },
+  {
+    id: 5,
+    title: 'Deadpool & Wolverine',
+    imageUrl: Card5,
+    genre: 'Comedy',
+    year: 2010,
+    description: 'Add your movie description here.',
+    duration: '2h 7m',
+    rating: '8.5',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information here.',
+  },
+  {
+    id: 6,
+    title: 'Oppenheimer',
+    imageUrl: Card6,
+    genre: 'Drama',
+    year: 2018,
+    description: 'Add your movie description here.',
+    duration: '3h',
+    rating: '8.3',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information about Oppenheimer here.',
+  },
+  {
+    id: 7,
+    title: 'Spider-Man: Brand New Day',
+    imageUrl: Card7,
+    genre: 'Action',
+    year: 2026,
+    description: 'Add your movie description here.',
+    duration: '2h',
+    rating: '8.0',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information here.',
+  },
+  {
+    id: 8,
+    title: 'Jumanji: The Next Level',
+    imageUrl: Card8,
+    genre: 'Action',
+    year: 2026,
+    description: 'Add your movie description here.',
+    duration: '2h 3m',
+    rating: '7.5',
+    director: 'Director Name',
+    cast: ['Actor 1', 'Actor 2'],
+    about: 'Add detailed information here.',
+  },
+];
+
+export default movies;
