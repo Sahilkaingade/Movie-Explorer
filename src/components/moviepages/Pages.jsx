@@ -32,7 +32,7 @@ export default function Pages({
 
           <div className="mt-8">
             <Button
-              value="Explore Popular Movies"
+              value="Watch Trailer Now"
               linkTo={link}
             />
           </div>

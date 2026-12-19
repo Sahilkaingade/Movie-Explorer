@@ -23,7 +23,7 @@ export default function MovieDetails() {
       names={movie.title}
       des={movie.description}
       bgImage={movie.imageUrl}
-      link="/discover"
+      link={movie.Link}
       movie={movie}
     />
   );
