@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link } from 'react-router';
 import Button from './Button';
@@ -9,13 +10,27 @@ export default function Header() {
     setMenuOpen(false);
   };
 
+  const navLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+    { name: 'Upcoming', path: '/upcoming' },
+    { name: 'Latest', path: '/latest' },
+    { name: 'Popular', path: '/popular' },
+    { name: 'Top Rated', path: '/toprated' },
+    { name: 'Contact', path: '/contact' },
+  ];
+
   return (
-    <header className="bg-black w-full px-4 md:px-8 py-4">
+    <header className="w-full bg-linear-to-r from-black via-red-950 to-red-900 px-4 md:px-8 py-4 shadow-lg">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
 
         {/* Logo */}
-        <Link to="/" className="text-white text-xl font-bold flex items-center">
-          <div className="bg-red-500 rounded-xl w-10 h-10 flex items-center justify-center mr-2">
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="text-white text-xl font-bold flex items-center"
+        >
+          <div className="bg-[#f52b38] rounded-xl w-10 h-10 flex items-center justify-center mr-2 text-white shadow-md">
             E
           </div>
           Explorer
@@ -23,16 +38,18 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-10">
-          <Link to="/" className="text-white hover:text-red-500 transition">Home</Link>
-          <Link to="/about" className="text-white hover:text-red-500 transition">About</Link>
-          <Link to="/upcoming" className="text-white hover:text-red-500 transition">Upcoming</Link>
-          <Link to="/latest" className="text-white hover:text-red-500 transition">Latest</Link>
-          <Link to="/popular" className="text-white hover:text-red-500 transition">Popular</Link>
-          <Link to="/toprated" className="text-white hover:text-red-500 transition">Top Rated</Link>
-          <Link to="/contact" className="text-white hover:text-red-500 transition">Contact</Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              to={link.path}
+              className="text-white font-medium hover:text-red-400 transition-colors duration-300"
+            >
+              {link.name}
+            </Link>
+          ))}
         </nav>
 
-        {/* Sign In + Mobile Menu Button */}
+        {/* Sign In + Mobile Menu */}
         <div className="flex items-center gap-4">
           <div className="hidden sm:block">
             <Button
@@ -41,7 +58,7 @@ export default function Header() {
             />
           </div>
 
-          {/* Hamburger Button */}
+          {/* Hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="lg:hidden text-white text-3xl focus:outline-none"
@@ -55,14 +72,17 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <nav className="lg:hidden mt-4 border-t border-gray-700 pt-4 flex flex-col items-center gap-4">
-          <Link to="/" onClick={closeMenu} className="text-white hover:text-red-500">Home</Link>
-          <Link to="/about" onClick={closeMenu} className="text-white hover:text-red-500">About</Link>
-          <Link to="/upcoming" onClick={closeMenu} className="text-white hover:text-red-500">Upcoming</Link>
-          <Link to="/latest" onClick={closeMenu} className="text-white hover:text-red-500">Latest</Link>
-          <Link to="/popular" onClick={closeMenu} className="text-white hover:text-red-500">Popular</Link>
-          <Link to="/toprated" onClick={closeMenu} className="text-white hover:text-red-500">Top Rated</Link>
-          <Link to="/Contact" onClick={closeMenu} className="text-white hover:text-red-500">Contact</Link>
+        <nav className="lg:hidden mt-4 border-t border-red-800 pt-4 flex flex-col items-center gap-4">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              to={link.path}
+              onClick={closeMenu}
+              className="text-white font-medium hover:text-red-400 transition-colors duration-300"
+            >
+              {link.name}
+            </Link>
+          ))}
 
           <div className="sm:hidden pt-2">
             <Button

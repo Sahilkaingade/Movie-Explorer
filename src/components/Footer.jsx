@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 export default function Footer() {
   return (
-    <div className="lg:flex justify-between items-center bg-black text-white p-8 text-center">
+    <div className="lg:flex justify-between items-center bg-linear-to-r from-black via-red-950 to-red-900 text-white p-8 text-center">
       <div className="flex flex-col lg:flex-row items-center justify-between w-full mx-auto max-w-7xl">
       <div className="text-white text-xl font-bold flex items-center justify-center"><div className="bg-red-500 rounded-xl w-10 h-10 flex items-center justify-center mr-2">E</div>Explorer</div>
       <div className="text-white text-sm mt-4 lg:mt-0">
