@@ -1,131 +1,57 @@
-import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import React from 'react'
+import { Link } from 'react-router'
 import Uhero from '../components/Uhero';
 
-// If your project already has a TMDB key or API helper, use that instead
-const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-const IMG = 'https://image.tmdb.org/t/p/';
+const heading = "font-['Roboto_Condensed'] font-bold";
 
-const TABS = [
-  { label: 'Trending this week', path: 'trending/movie/week' },
-  { label: 'Popular', path: 'movie/popular' },
-  { label: 'Top rated', path: 'movie/top_rated' },
+// Change the "to" values if your route names are different
+const SECTIONS = [
+  { title: 'Upcoming', text: 'See what is arriving in cinemas soon and plan your next watch.', to: '/upcoming' },
+  { title: 'Latest', text: 'Catch up on the newest releases before everyone spoils them.', to: '/latest' },
+  { title: 'Popular', text: 'The films people are watching and talking about right now.', to: '/popular' },
+  { title: 'Top rated', text: 'Well-loved films that audiences keep coming back to.', to: '/top-rated' },
 ];
 
-const heading = "font-['Roboto_Condensed'] font-bold";
-const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500';
+const GENRES = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Drama', 'Horror', 'Romance', 'Science fiction', 'Thriller'];
 
 export default function Discover() {
-  const [tab, setTab] = useState(TABS[0]);
-  const [movies, setMovies] = useState([]);
-  const [status, setStatus] = useState('loading');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setStatus('loading');
-
-    fetch(`https://api.themoviedb.org/3/${tab.path}?api_key=${API_KEY}`, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(res.status);
-        return res.json();
-      })
-      .then((data) => {
-        setMovies(data.results.slice(0, 11));
-        setStatus('ready');
-      })
-      .catch((err) => {
-        if (err.name !== 'AbortError') setStatus('error');
-      });
-
-    return () => controller.abort();
-  }, [tab]);
-
-  const [top, ...rest] = movies;
-
   return (
     <div className="bg-gray-100">
       <Uhero title="Discover" des="Audience favorites" text="The films everyone is watching and talking about." />
 
       <section className="mx-auto max-w-[1600px] px-6 pb-20 md:px-40">
-        <div className="mb-8 flex flex-wrap gap-3">
-          {TABS.map((t) => (
-            <button
-              key={t.path}
-              onClick={() => setTab(t)}
-              aria-pressed={tab.path === t.path}
-              className={`rounded px-5 py-2.5 text-lg ${heading} ${focus} ${
-                tab.path === t.path ? 'bg-red-500 text-white' : 'bg-white text-gray-800 hover:bg-red-50'
-              }`}
-            >
-              {t.label}
-            </button>
+        <h2 className={`text-3xl ${heading}`}>Find your next movie</h2>
+        <p className="mt-2 max-w-2xl text-gray-600">
+          Not sure what to watch? Start with one of these collections.
+        </p>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {SECTIONS.map((item) => (
+            <div key={item.title} className="flex flex-col rounded-xl border-t-4 border-red-500 bg-white p-6">
+              <h3 className={`text-2xl ${heading}`}>{item.title}</h3>
+              <p className="mt-2 flex-1 text-gray-600">{item.text}</p>
+              <Link to={item.to} className="mt-5 font-semibold text-red-600 hover:underline">
+                Browse {item.title.toLowerCase()}
+              </Link>
+            </div>
           ))}
         </div>
 
-        {status === 'loading' && <p className="py-20 text-center text-gray-600">Loading movies…</p>}
+        <h2 className={`mt-16 text-3xl ${heading}`}>Something for every mood</h2>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {GENRES.map((genre) => (
+            <li key={genre} className={`rounded bg-white px-5 py-2.5 text-lg text-gray-800 ${heading}`}>
+              {genre}
+            </li>
+          ))}
+        </ul>
 
-        {status === 'error' && (
-          <p className="py-20 text-center text-red-700">
-            Couldn’t load movies. Check your connection and refresh the page.
-          </p>
-        )}
-
-        {status === 'ready' && top && (
-          <>
-            {/* Number one spotlight */}
-            <article className="relative mb-10 flex min-h-90 items-end overflow-hidden rounded-xl bg-black">
-              {top.backdrop_path && (
-                <img
-                  src={`${IMG}w1280${top.backdrop_path}`}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              )}
-              <div className="absolute inset-0 bg-linear-to-r from-black via-red-950/80 to-transparent" />
-              <div className="relative max-w-xl p-8 text-white">
-                <p className="mb-2 text-red-300">Number 1 in {tab.label.toLowerCase()}</p>
-                <h2 className={`text-4xl md:text-5xl ${heading}`}>{top.title}</h2>
-                <p className="mt-3 line-clamp-3 text-gray-200">{top.overview}</p>
-                <p className="mt-4">
-                  ★ {top.vote_average.toFixed(1)} <span className="ml-4">{top.release_date?.slice(0, 4)}</span>
-                </p>
-              </div>
-            </article>
-
-            {/* Ranked grid: 2 to 11 */}
-            <ol className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-              {rest.map((movie, i) => (
-                <li key={movie.id}>
-                  <div className="relative aspect-2/3 overflow-hidden rounded-lg bg-red-950">
-                    {movie.poster_path && (
-                      <img
-                        src={`${IMG}w500${movie.poster_path}`}
-                        alt={`${movie.title} poster`}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                    )}
-                    <span className={`absolute bottom-0 left-0 rounded-tr-lg bg-red-500 px-4 py-1 text-3xl text-white ${heading}`}>
-                      {i + 2}
-                    </span>
-                  </div>
-                  <h3 className={`mt-3 truncate text-xl ${heading}`}>{movie.title}</h3>
-                  <p className="text-gray-600">
-                    ★ {movie.vote_average.toFixed(1)} <span className="ml-3">{movie.release_date?.slice(0, 4)}</span>
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-
-        {/* CTA in the navbar/footer gradient */}
         <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-xl bg-linear-to-r from-black to-red-900 p-10 text-white md:flex-row md:items-center">
           <div>
             <h2 className={`text-3xl ${heading}`}>Want to see what’s next?</h2>
             <p className="mt-1 text-gray-300">Browse the films arriving soon.</p>
           </div>
-          <Link to="/upcoming" className={`rounded bg-red-500 px-6 py-3 text-lg hover:bg-red-600 ${heading} ${focus}`}>
+          <Link to="/upcoming" className={`rounded bg-red-500 px-6 py-3 text-lg hover:bg-red-600 ${heading}`}>
             See upcoming movies
           </Link>
         </div>
