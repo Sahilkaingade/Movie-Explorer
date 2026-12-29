@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 export default function Login() {
   return (
-    <div className="flex items-center justify-center h-screen bg-black">
+    <div className="flex items-center justify-center h-screen bg-linear-to-br from-black via-red-950 to-red-900">
         <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md align-middle justify-center m-3">
             <h2 className="text-6xl font-bold mb-6 text-center text-red-500">Login</h2>
             <p className="text-center text-gray-600 text-sm mb-6">
